@@ -1,48 +1,62 @@
-# 🛠️ Hırdavat Stok Yönetim Sistemi
+# Hardware Store Inventory & Sales Management System
 
-Bu uygulama, bir hırdavat deposundaki ürünleri takip etmek, satış yapmak ve stok verilerini analiz etmek için geliştirilmiştir.
+A full-stack web application built with **Python**, **Flask**, and **SQLite** to manage hardware store inventory, process sales via barcode lookup, and analyze stock distribution using **Pandas**, **NumPy**, and **Matplotlib**.
 
-## 📋 Proje Özellikleri
-* **Ürün Takibi:** Yeni ürün ekleme, fiyat/stok güncelleme ve silme işlemleri yapılabilir.
-* **Akıllı Sorgulama:** Barkod numarası ile ürün bilgileri anında görüntülenebilir.
-* **Satış Kaydı:** Satış yapıldığında stok miktarı otomatik düşer ve satışlar tablosuna kaydedilir.
-* **Veri Analizi (Bonus):** * **Pandas** ile veritabanı analizi.
-    * **Numpy** ile finansal hesaplamalar.
-    * **Matplotlib** ile stok dağılım grafiği.
+## Key Features
+- **Product Management (CRUD):** Add new items, update pricing and stock quantities, and remove records through a web dashboard (`index.html`).
+- **Barcode Lookup:** Instant product search and retrieval using barcode numbers.
+- **Automated Sales & Stock Tracking:** Automatically deducts inventory upon sale and logs transactions across relational SQLite tables.
+- **Data Analysis & Visualization:**
+  - **Pandas:** Queries and aggregates inventory and sales records from SQLite.
+  - **NumPy:** Performs financial and stock valuation calculations.
+  - **Matplotlib:** Generates stock distribution charts rendered on the analytics page (`istatistik.html`).
 
-## 🚀 Kurulum ve Çalıştırma
+## Tech Stack
+- **Backend & Web Framework:** Python 3, Flask
+- **Data Analysis & Visualization:** Pandas, NumPy, Matplotlib
+- **Database:** SQLite (`sqlite3`)
+- **Frontend:** HTML / Jinja2 Templates
 
-1. **Kütüphaneleri Yükleyin:**
-   Bilgisayarınızda terminali (CMD) açın ve şu komutu yazın:
+## Project Structure
+```text
+hirdavat-stok-sistemi/
+├── assets/
+│   ├── dashboard.png     # Main inventory panel screenshot
+│   ├── analytics.png     # Statistics & chart view screenshot
+│   └── er-diagram.pdf    # Database ER diagram
+├── templates/
+│   ├── index1.html        # Main management dashboard
+│   └── istatistik.html   # Data analytics and chart view
+├── app1.py                # Flask routes, analytics, and chart generation
+├── database1.py           # SQLite connection helper
+├── models1.py             # OOP Product (Urun) model with stock validation
+├── schema.sql            # SQLite table definitions (products, sales, movements)
+├── requirements.txt      # Python dependencies
+└── README.md
+```
+
+## Setup & Installation
+
+1. **Clone the repository:**
    ```bash
-   pip install flask pandas numpy matplotlib
-2. **Uygulamayı Başlatın:**
-Proje klasöründeyken şu komutla sunucuyu çalıştırın:
+   git clone https://github.com/akkasilayda24-code/hirdavat-stok-sistemi.git
+   cd hirdavat-stok-sistemi
+   ```
 
-python app.py
+2. **Install required libraries:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-3. **Tarayıcıdan Erişin:**
-Tarayıcınıza şu adresi yazın: http://127.0.0.1:5000
+3. **Run the application:**
+   ```bash
+   python app1.py
+   ```
 
-📁 Proje Dosya Yapısı
-Uygulamanın düzgün çalışması için dosyaların şu hiyerarşide olması gerekmektedir:
+4. **Open in browser:**
+   Navigate to `[http://127.0.0.1:5000](http://127.0.0.1:5000)`
 
-**app.py:** Flask uygulamasının ana dosyası; rotaları, veri analizini ve grafik oluşturma mantığını içerir.
-
-**database.py:** SQLite veritabanına bağlantı sağlayan yardımcı fonksiyondur.
-
-**models.py:** OOP prensiplerine göre oluşturulmuş, stok kontrolü yapan Urun sınıfını içerir.
-
-**stok.db:** Uygulamanın verilerinin saklandığı SQLite veritabanı dosyasıdır.
-
-**schema.sql:** Veritabanı tablolarını (ürünler, satışlar, hareketler) sıfırdan oluşturmak için gereken SQL komutlarıdır.
-
-**requirements.txt:** Uygulamanın çalışması için gerekli kütüphanelerin (flask, pandas, numpy, matplotlib) listesidir.
-
-**templates/:** HTML arayüz dosyalarının bulunduğu klasördür.
-
-    *index.html: Ana yönetim paneli.
-
-    *istatistik.html: Grafik ve analiz sayfası.
-
-**README.md:** Proje tanıtım ve kurulum kılavuzudur.
+## Screenshots
+| Main Dashboard (`index1.html`) | Analytics & Stock Charts (`istatistik.html`) |
+| :---: | :---: |
+| ![Dashboard Preview](assets/dashboard.png) | ![Analytics Preview](assets/analytics.png) |
