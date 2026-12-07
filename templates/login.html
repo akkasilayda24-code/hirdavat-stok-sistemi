@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Giriş</title>
+
+    <style>
+        body{
+            background:#f4f4f4;
+            font-family:Arial;
+        }
+
+        .login{
+            width:350px;
+            margin:100px auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            margin-top:15px;
+            background:#007BFF;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        .hata{
+            color:red;
+            margin-top:10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="login">
+
+<h2>Admin Giriş</h2>
+
+<form method="POST">
+
+<input type="text" name="kullanici" placeholder="Kullanıcı Adı" required>
+
+<input type="password" name="sifre" placeholder="Şifre" required>
+
+<button>Giriş Yap</button>
+
+</form>
+
+{% if hata %}
+<p class="hata">{{ hata }}</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>

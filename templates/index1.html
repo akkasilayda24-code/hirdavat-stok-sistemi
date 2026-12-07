@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hırdavat Stok Yönetimi</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f9f9f9; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        .btn-delete { background: #ff4d4d; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+        .btn-update { background: #3498db; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+        
+        /* İstatistik Butonu Stili */
+        .btn-stats { 
+            background: #9b59b6; 
+            color: white; 
+            padding: 12px 25px; 
+            text-decoration: none; 
+            border-radius: 6px; 
+            display: inline-block;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-stats:hover { background: #8e44ad; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+
+        form { margin-bottom: 20px; }
+        input[type="text"], input[type="number"] { padding: 5px; border: 1px solid #ccc; border-radius: 4px; width: 80px; }
+
+        .urun-bilgi-kutusu {
+            margin-top: 15px;
+            padding: 15px;
+            border: 2px solid #2ecc71;
+            border-radius: 8px;
+            background-color: #f0fff4;
+        }
+        .urun-bilgi-kutusu p { margin: 5px 0; font-size: 15px; }
+        .urun-bulunamadi {
+            margin-top: 15px;
+            padding: 15px;
+            border: 2px solid #ff4d4d;
+            border-radius: 8px;
+            background-color: #fff0f0;
+            color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+
+    <h1 style="margin: 0; color: #333;">🛠️ Hırdavat Stok Takip</h1>
+
+    <div>
+        <a href="/istatistikler" class="btn-stats">
+            📊 Stok Analizi
+        </a>
+
+        {% if session.get('admin') %}
+            <span style="margin-left:15px;font-weight:bold;color:#2c3e50;">
+                👤 Admin
+            </span>
+
+            <a href="/logout"
+style="background:red;
+color:white;
+padding:10px 15px;
+text-decoration:none;
+border-radius:5px;
+float:right;">
+Çıkış Yap
+</a>
+        {% endif %}
+    </div>
+
+</div>
+    <hr>
+
+    <h2>📦 Yeni Ürün Ekle</h2>
+    <form action="/urun-ekle" method="POST">
+        <input type="text" name="barkod" placeholder="Barkod" required>
+        <input type="text" name="urun_adi" placeholder="Ürün Adı" required>
+        <input type="number" name="fiyat" placeholder="Fiyat" required>
+        <input type="number" name="stok" placeholder="Stok" required>
+        <button type="submit" style="background:#2ecc71; color:white; border:none; padding:8px 20px; cursor:pointer; border-radius: 4px;">Ekle</button>
+    </form>
+
+    {% if hata %}
+        <div class="urun-bulunamadi">
+            ❌ {{ hata }}
+        </div>
+    {% endif %}
+    <hr>
+
+    <h2>🔍 Barkod Sorgula</h2>
+    <form action="/urun-sorgula" method="POST">
+        <input type="text" name="barkod" placeholder="Barkod" required>
+        <button type="submit" style="background:#2980b9; color:white; border:none; padding:8px 20px; cursor:pointer; border-radius: 4px;">Sorgula</button>
+    </form>
+
+    {% if sorgulanan %}
+        <div class="urun-bilgi-kutusu">
+            <p><strong>Ürün Adı:</strong> {{ sorgulanan.urun_adi }}</p>
+            <p><strong>Fiyat:</strong> {{ sorgulanan.fiyat }} ₺</p>
+            <p><strong>Stok:</strong> {{ sorgulanan.stok }} Adet</p>
+        </div>
+    {% elif bulunamadi %}
+        <div class="urun-bulunamadi">
+            ❌ Ürün bulunamadı!
+        </div>
+    {% endif %}
+    <hr>
+
+    <h2>💰 Ürün Satışı</h2>
+    <form action="/urun-satis" method="POST">
+        <input type="text" name="barkod" placeholder="Barkod" required>
+        <input type="number" name="miktar" placeholder="Satış Adedi" required>
+        <button type="submit" style="background:#e67e22; color:white; border:none; padding:8px 20px; cursor:pointer; border-radius: 4px;">
+            Satış Yap
+        </button>
+    </form>
+
+    {% if satis_hata %}
+        <div class="urun-bulunamadi">
+            ❌ {{ satis_hata }}
+        </div>
+    {% endif %}
+
+    {% if satis_bilgi %}
+        <div class="urun-bilgi-kutusu">
+            <p><strong>✅ Satış Başarılı!</strong></p>
+            <p><strong>Ürün:</strong> {{ satis_bilgi.urun_adi }}</p>
+            <p><strong>Satış Adedi:</strong> {{ satis_bilgi.miktar }} Adet</p>
+            <p><strong>Toplam Tutar:</strong> {{ satis_bilgi.toplam }} ₺</p>
+        </div>
+    {% endif %}
+    <hr>
+
+    <h2>📋 Mevcut Stok Listesi</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Barkod</th>
+                <th>Ürün Adı</th>
+                <th>Fiyat</th>
+                <th>Stok</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for urun in urunler %}
+            <tr>
+                <td>{{ urun.barkod }}</td>
+                <td>{{ urun.urun_adi }}</td>
+                
+                <form action="/urun-guncelle" method="POST">
+                    <input type="hidden" name="barkod" value="{{ urun.barkod }}">
+                    <td><input type="number" name="fiyat" value="{{ urun.fiyat }}" required> ₺</td>
+                    <td><input type="number" name="stok" value="{{ urun.stok }}" required> Adet</td>
+                    <td>
+                        <button type="submit" class="btn-update">Güncelle</button>
+                </form> 
+                <form action="/urun-sil/{{ urun.barkod }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn-delete" onclick="return confirm('Silmek istediğinize emin misiniz?')">Sil</button>
+                </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
