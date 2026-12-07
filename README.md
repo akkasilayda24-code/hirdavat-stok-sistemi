@@ -1,78 +1,48 @@
 # 🛠️ Hırdavat Stok Yönetim Sistemi
 
-Python ve Flask kullanılarak geliştirilmiş web tabanlı bir **Hırdavat Stok Yönetim Sistemi**. Bu proje, küçük ve orta ölçekli işletmelerin stok takibini kolaylaştırmak amacıyla geliştirilmiştir.
+Bu uygulama, bir hırdavat deposundaki ürünleri takip etmek, satış yapmak ve stok verilerini analiz etmek için geliştirilmiştir.
 
-## 🚀 Özellikler
+## 📋 Proje Özellikleri
+* **Ürün Takibi:** Yeni ürün ekleme, fiyat/stok güncelleme ve silme işlemleri yapılabilir.
+* **Akıllı Sorgulama:** Barkod numarası ile ürün bilgileri anında görüntülenebilir.
+* **Satış Kaydı:** Satış yapıldığında stok miktarı otomatik düşer ve satışlar tablosuna kaydedilir.
+* **Veri Analizi (Bonus):** * **Pandas** ile veritabanı analizi.
+    * **Numpy** ile finansal hesaplamalar.
+    * **Matplotlib** ile stok dağılım grafiği.
 
-* Ürün ekleme
-* Ürün güncelleme
-* Ürün silme
-* Ürün listeleme
-* Barkod ile ürün sorgulama
-* Satış işlemleri
-* Otomatik stok güncelleme
-* Stok hareketlerinin kaydedilmesi
-* İstatistik ve grafiklerle analiz
+## 🚀 Kurulum ve Çalıştırma
 
-## 🛠️ Kullanılan Teknolojiler
+1. **Kütüphaneleri Yükleyin:**
+   Bilgisayarınızda terminali (CMD) açın ve şu komutu yazın:
+   ```bash
+   pip install flask pandas numpy matplotlib
+2. **Uygulamayı Başlatın:**
+Proje klasöründeyken şu komutla sunucuyu çalıştırın:
 
-* Python
-* Flask
-* SQLite
-* Pandas
-* NumPy
-* Matplotlib
-* HTML
-* Bootstrap 5
+python app.py
 
-## 📁 Proje Yapısı
+3. **Tarayıcıdan Erişin:**
+Tarayıcınıza şu adresi yazın: http://127.0.0.1:5000
 
-```text
-├── app1.py
-├── database1.py
-├── models1.py
-├── requirements.txt
-├── stok.db
-└── templates/
-    ├── index1.html
-    └── istatistik.html
-```
+📁 Proje Dosya Yapısı
+Uygulamanın düzgün çalışması için dosyaların şu hiyerarşide olması gerekmektedir:
 
-## ⚙️ Kurulum
+**app.py:** Flask uygulamasının ana dosyası; rotaları, veri analizini ve grafik oluşturma mantığını içerir.
 
-1. Projeyi bilgisayarınıza indirin.
+**database.py:** SQLite veritabanına bağlantı sağlayan yardımcı fonksiyondur.
 
-2. Gerekli kütüphaneleri yükleyin.
+**models.py:** OOP prensiplerine göre oluşturulmuş, stok kontrolü yapan Urun sınıfını içerir.
 
-```bash
-pip install -r requirements.txt
-```
+**stok.db:** Uygulamanın verilerinin saklandığı SQLite veritabanı dosyasıdır.
 
-3. Uygulamayı çalıştırın.
+**schema.sql:** Veritabanı tablolarını (ürünler, satışlar, hareketler) sıfırdan oluşturmak için gereken SQL komutlarıdır.
 
-```bash
-python app1.py
-```
+**requirements.txt:** Uygulamanın çalışması için gerekli kütüphanelerin (flask, pandas, numpy, matplotlib) listesidir.
 
-4. Tarayıcınızdan aşağıdaki adrese gidin:
+**templates/:** HTML arayüz dosyalarının bulunduğu klasördür.
 
-```text
-http://127.0.0.1:5000
-```
+    *index.html: Ana yönetim paneli.
 
-## 📊 Proje Kapsamı
+    *istatistik.html: Grafik ve analiz sayfası.
 
-Bu uygulama aşağıdaki işlemleri desteklemektedir:
-
-* Stok yönetimi
-* Barkod sorgulama
-* Satış işlemleri
-* Stok hareketlerinin kayıt altına alınması
-* Grafik destekli istatistik raporları
-
-## 👩‍💻 Geliştirici
-
-**İlayda Akkaş**
-
-Yazılım Mühendisliği Öğrencisi
-Samsun Üniversitesi
+**README.md:** Proje tanıtım ve kurulum kılavuzudur.

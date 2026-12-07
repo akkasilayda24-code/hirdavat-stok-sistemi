@@ -50,9 +50,32 @@
 <div class="container">
 
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <h1 style="margin: 0; color: #333;">🛠️ Hırdavat Stok Takip</h1>
-        <a href="/istatistikler" class="btn-stats">📊 Stok Analizi & İstatistikler</a>
+
+    <h1 style="margin: 0; color: #333;">🛠️ Hırdavat Stok Takip</h1>
+
+    <div>
+        <a href="/istatistikler" class="btn-stats">
+            📊 Stok Analizi
+        </a>
+
+        {% if session.get('admin') %}
+            <span style="margin-left:15px;font-weight:bold;color:#2c3e50;">
+                👤 Admin
+            </span>
+
+            <a href="/logout"
+style="background:red;
+color:white;
+padding:10px 15px;
+text-decoration:none;
+border-radius:5px;
+float:right;">
+Çıkış Yap
+</a>
+        {% endif %}
     </div>
+
+</div>
     <hr>
 
     <h2>📦 Yeni Ürün Ekle</h2>
